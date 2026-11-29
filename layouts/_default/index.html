@@ -1,0 +1,10 @@
+{{ define "main" }}
+  {{ with .Content }}
+    <div class="index-content">{{ . }}</div>
+  {{ end }}
+
+  <p class="cmd"><span class="prompt">$</span> ls posts/ --recent</p>
+  {{ $posts := where .Site.RegularPages "Section" "posts" }}
+  {{ partial "post-list.html" (first 3 $posts.ByDate.Reverse) }}
+  <p><a href="{{ "posts/" | relURL }}">All posts →</a></p>
+{{ end }}

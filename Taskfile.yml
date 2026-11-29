@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+tasks:
+  new-post:
+    desc: 'Create a new blog post with today''s date and default front matter. Usage: task new-post TITLE="My Post Title"'
+    requires:
+      vars: [TITLE]
+    vars:
+      DATE:
+        sh: date +%Y-%m-%d
+    cmds:
+      - |
+        SLUG=$(echo "{{.TITLE}}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g' | sed -E 's/^-+|-+$//g')
+        FILENAME="content/posts/{{.DATE}}-${SLUG}.md"
+        if [ -e "$FILENAME" ]; then
+          echo "File already exists: $FILENAME" >&2
+          exit 1
+        fi
+        cat > "$FILENAME" <<EOF
+        ---
+        draft: true
+        title: {{.TITLE}}
+        tags: []
+        ---
+
+        EOF
+        echo "Created $FILENAME"

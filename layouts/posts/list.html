@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  <p class="cmd"><span class="prompt">$</span> ls -t posts/</p>
+  {{ partial "post-list.html" .RegularPages }}
+{{ end }}
