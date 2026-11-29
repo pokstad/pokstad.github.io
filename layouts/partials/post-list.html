@@ -1,0 +1,15 @@
+{{- /* Compact chronological list: date + title, newest first. */ -}}
+<ul class="post-list">
+  {{- range .ByDate.Reverse }}
+  <li>
+    <time class="post-date">{{ if not .Date.IsZero }}{{ partial "post-date" . }}{{ else }}draft{{ end }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title | default (replaceRE `^\d{4}-\d{2}-\d{2}-` "" .File.ContentBaseName | humanize | title) }}</a>
+  </li>
+  {{- end }}
+</ul>
+<style>
+  .post-list { list-style: none; padding: 0; margin: 0; }
+  .post-list li { display: flex; gap: 1.5em; padding: 0.25em 0; }
+  .post-list li::before { content: none; }
+  .post-list .post-date { flex: none; min-width: 6.5em; opacity: 0.85; font-variant-numeric: tabular-nums; }
+</style>

@@ -1,4 +1,32 @@
-<div class="footer row" style="text-align:center;margin-bottom:2em;">
-	<hr/>
-	All Writing By Paul Okstad
-</div>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="copyright">
+      <div class="footer-line"><span>© {{ now.Year }} Paul Okstad</span></div>
+      <div class="footer-line footer-social">
+        {{- range site.Menus.social }}
+        <span><a href="{{ .URL }}">{{ .Name }}</a></span>
+        {{- end }}
+      </div>
+      {{- /* Build stamp: the commit GitHub Actions deployed (GITHUB_SHA), or "dev" locally. */}}
+      {{- $repo := "https://github.com/pokstad/pokstad.github.io" }}
+      <div class="footer-line footer-build">
+        <span><a href="{{ $repo }}">source</a></span>
+        {{- with os.Getenv "GITHUB_SHA" }}
+        <span><a href="{{ $repo }}/commit/{{ . }}">build {{ substr . 0 7 }}</a></span>
+        {{- else }}
+        <span>build dev</span>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{{ $menu := resources.Get "js/menu.js" | js.Build }}
+{{ $cp := resources.Get "js/code.js" | js.Build }}
+
+{{ $bundle := slice $menu $cp | resources.Concat "bundle.js" | resources.Minify }}
+
+<script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
+
+<!-- Extended footer section-->
+{{ partial "extended_footer.html" . }}

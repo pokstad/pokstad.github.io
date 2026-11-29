@@ -1,16 +1,63 @@
-baseURL: 'http://pokstad.com/'
+baseURL: 'https://pokstad.com/'
 locale: 'en-us'
 title: 'pokstad is Paul Okstad'
+enableRobotsTXT: true
+
 params:
   description: "Paul Okstad's blog about code, life, and general health"
+  contentTypeName: posts
+  showMenuItems: 10
+  centerTheme: true
+  readingTime: true
+  dateFormat: '2006-01-02'
+  subtitle: 'code, life, and general health'
+  copyright: 'Paul Okstad'
+  readMore: 'Read more'
+  readOtherPosts: 'Read other posts'
+  newerPosts: 'Newer posts'
+  olderPosts: 'Older posts'
+  minuteReadingTime: 'min read'
+  words: 'words'
+  missingContentMessage: 'Page not found...'
+  missingBackButtonLabel: 'Back to home page'
+  logo:
+    logoText: 'pokstad'
+    logoHomeLink: '/'
+
 frontmatter:
   date:
     - date
     - publishDate
     - :filename
+
 markup:
   goldmark:
     renderer:
       unsafe: true
+  highlight:
+    noClasses: false
+
 permalinks:
   posts: '/:year/:month/:day/:slug/'
+
+menus:
+  main:
+    - { name: posts, pageRef: /posts, weight: 5 }
+    - { name: topics, pageRef: /tags, weight: 10 }
+    - { name: projects, pageRef: /projects, weight: 40 }
+    - { name: talks, pageRef: /talks, weight: 50 }
+    - { name: email, url: 'mailto:pokstad@icloud.com', weight: 60 }
+    - { name: rss, url: /index.xml, weight: 70 }
+  social:
+    - { name: github, url: 'https://github.com/pokstad', weight: 10 }
+    - { name: linkedin, url: 'https://www.linkedin.com/in/paul-okstad-48144ab/', weight: 20 }
+    - { name: hn, url: 'https://news.ycombinator.com/user?id=pokstad', weight: 30 }
+
+# Allow the footer build stamp to read the deployed commit from GitHub Actions.
+security:
+  funcs:
+    getenv: ['^HUGO_', '^CI$', '^GITHUB_SHA$']
+
+module:
+  imports:
+    - path: github.com/panr/hugo-theme-terminal/v4

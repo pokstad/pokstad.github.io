@@ -1,0 +1,167 @@
+<style>
+  /* Palette: deep-space navy ground, neutral text. Green is the scenery (starfield, border,
+     headings); amber is what you click (links, menu, logo); cyan is readout metadata.
+     The theme paints interactive bits with --accent, so that's amber. */
+  :root {
+    --background: #05080f; /* deep-space navy */
+    --foreground: #d6dbd2; /* neutral off-white body text */
+    --readout: #6fd3e0; /* cyan: dates, reading time, tag "#", inline code */
+    --accent: #ffb547; /* amber: links, menu, logo, tags, title underline */
+    --scenery: #39ff6a; /* phosphor green: starfield + border (read by the canvas scripts) */
+    --heading: #4fd67a; /* softer green for headings */
+  }
+  h1, h2, h3, h4, h5, h6, .post .post-title, .post-title a { color: var(--heading); }
+  li::marker { color: var(--heading); }
+
+  /* Cyan readouts: metadata only, so it never competes with amber links. */
+  .post-meta, .post-date, .post-tags { color: var(--readout); }
+  :not(pre) > code { color: var(--readout); }
+
+  /* Sci-fi type: Michroma (Eurostile-like) for logo/headings, Share Tech Mono for body.
+     Self-hosted from static/fonts; both SIL OFL. Code blocks keep the theme's Fira Code. */
+  @font-face {
+    font-family: "Michroma";
+    src: url("/fonts/michroma-latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Share Tech Mono";
+    src: url("/fonts/share-tech-mono-latin-400.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-latin-700-normal.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("/fonts/ibm-plex-mono-latin-400-italic.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  /* Body: IBM Plex Mono for readability. Share Tech Mono stays on short UI text (menu, dates, meta). */
+  body {
+    font-family: "IBM Plex Mono", "Fira Code", Monaco, Consolas, monospace;
+    font-size: 0.95rem;
+  }
+  .navigation-menu, .menu, .post-date, .post-meta {
+    font-family: "Share Tech Mono", "IBM Plex Mono", monospace;
+  }
+  /* Michroma is reserved for the logo and page titles (h1); smaller headings use Plex Mono. */
+  h1, .logo {
+    font-family: "Michroma", "Share Tech Mono", sans-serif;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  h1 { font-size: calc(var(--font-size) * 1.25); }
+  h2, h3, h4, h5, h6 {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+  h2 { font-size: calc(var(--font-size) * 1.1); }
+  h3, h4, h5, h6 { font-size: var(--font-size); }
+
+  /* Logo: plain amber text with a cyan "~/" prompt, no filled box. */
+  .logo {
+    background: none;
+    color: var(--accent);
+    padding: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.15em;
+  }
+  .logo::before {
+    content: "~/";
+    font-family: "IBM Plex Mono", monospace;
+    color: var(--readout);
+    letter-spacing: 0;
+    margin-right: 0.2em;
+  }
+
+  /* Links: colour alone marks them; underline only on hover/focus. */
+  a { text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+  .menu a, .navigation-menu a, .post-list a, .terms a { text-decoration: none; }
+  .menu a:hover, .navigation-menu a:hover, .post-list a:hover, .terms a:hover { text-decoration: underline; }
+
+  /* Post title: a thin rule instead of the theme's double dotted bar. */
+  .post-title {
+    border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    padding-bottom: 12px;
+  }
+  .post-title::after { content: none; }
+  .post-title a:hover { text-decoration: none; }
+
+  /* File-path breadcrumb above post titles. */
+  .breadcrumb {
+    font-family: "Share Tech Mono", monospace;
+    color: var(--readout);
+    opacity: 0.7;
+    font-size: 0.85em;
+    margin-bottom: 8px;
+  }
+
+  /* Post meta: one readout line, separated by "·" instead of "::". */
+  .post-meta > *:not(:first-child)::before { content: "·"; margin: 0 0.6em; }
+  .post-meta .post-tags { display: inline; margin: 0; }
+  .post-meta { margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: baseline; }
+
+  /* Command-style section labels, e.g. "$ ls posts/ --recent". */
+  .cmd {
+    font-family: "Share Tech Mono", monospace;
+    color: var(--readout);
+    margin: 32px 0 12px;
+  }
+  .cmd .prompt { color: var(--heading); margin-right: 0.4em; }
+
+  /* Footer: three stacked lines — copyright, socials (github · linkedin · hn), build stamp. */
+  .footer .copyright { flex-direction: column; gap: 4px; }
+  .footer .copyright > *:first-child:not(:only-child) { margin-right: 0; }
+  .footer-social, .footer-build { display: flex; justify-content: center; }
+  .footer-social span + span::before, .footer-build span + span::before { content: "·"; margin: 0 0.6em; }
+  .footer-build { font-size: 0.85em; opacity: 0.7; }
+
+  /* Polish: selection, focus, scrollbar, code blocks (the theme already adds a language bar + Copy). */
+  ::selection { background: var(--accent); color: var(--background); }
+  a:focus-visible, button:focus-visible { outline: 1px solid var(--readout); outline-offset: 2px; }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--scenery) 30%, transparent) transparent;
+  }
+  pre {
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
+    background: color-mix(in srgb, #0d1a33 55%, transparent) !important;
+  }
+
+  /* Header: drop the theme's decorative bar row next to the logo. */
+  .header__logo::after { content: none; }
+
+  /* No right-hand margin rule on any .container (incl. legacy markup in content pages). */
+  .container { border-right: none; }
+
+  /* Translucent dark panel behind the content column so the starfield recedes under text. */
+  body > .container {
+    background: rgba(5, 8, 15, 0.6);
+    box-shadow: 0 0 48px 24px rgba(5, 8, 15, 0.6);
+    /* End the panel (and its border) just after the footer instead of filling the window. */
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+  .footer { padding-bottom: 8px; }
+
+</style>

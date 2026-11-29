@@ -1,0 +1,7 @@
+<canvas id="starfield" aria-hidden="true"></canvas>
+<style>
+  #starfield { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+</style>
+{{- with resources.Get "js/starfield.js" | js.Build (dict "minify" true) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

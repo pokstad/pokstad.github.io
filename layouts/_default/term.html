@@ -1,0 +1,5 @@
+{{ define "main" }}
+  <h1>#{{ .Title }}</h1>
+  <p class="cmd"><span class="prompt">$</span> grep -l "#{{ .Data.Term }}" posts/</p>
+  {{ partial "post-list.html" .Pages }}
+{{ end }}

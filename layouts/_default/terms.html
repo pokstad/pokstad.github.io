@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <div class="terms">
+    <h1>{{ .Title }}</h1>
+    <p class="cmd"><span class="prompt">$</span> ls topics/</p>
+    {{ with .Content }}
+      <div class="index-content">{{ . }}</div>
+    {{ end }}
+    <ul>
+      {{ range .Data.Terms.Alphabetical }}
+        {{ with .Page }}
+          <li><a class="terms-title" href="{{ .RelPermalink }}">{{ .Title }} [{{ len .Pages }}]</a></li>
+        {{ end }}
+      {{ end }}
+    </ul>
+  </div>
+{{ end }}

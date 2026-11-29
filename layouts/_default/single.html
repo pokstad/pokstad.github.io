@@ -1,8 +1,42 @@
 {{ define "main" }}
-<div class="row">
-	<h2>{{ .Title }}</h2>
-	{{ if not .Date.IsZero }}<p>{{ .Date.Format "January 2, 2006" }}</p>{{ end }}
-</div>
-<div class="row">{{ .Content }}</div>
-{{ partial "footer.html" . }}
+<article class="post">
+  {{- /* File-path breadcrumb, e.g. ~/2018/07/26/gonotes */}}
+  <div class="breadcrumb">~{{ strings.TrimSuffix "/" .RelPermalink }}</div>
+
+  <h1 class="post-title">
+    <a href="{{ .Permalink }}">{{ .Title | markdownify }}</a>
+  </h1>
+
+  {{- /* One readout line: date · reading time · words · #tags */}}
+  <div class="post-meta">
+    {{- if not .Date.IsZero -}}
+      <time class="post-date">{{ partial "post-date" . }}</time>
+    {{- end -}}
+    {{- if and (eq .Type site.Params.contentTypeName) (.Param "readingTime") -}}
+      <span>{{ .ReadingTime }} min</span>
+      <span>{{ .WordCount }} words</span>
+    {{- end -}}
+    {{- with .Params.tags -}}
+      <span class="post-tags">
+        {{- range $i, $t := . -}}
+          {{ if $i }} {{ end }}<a href="{{ printf "tags/%s/" (urlize $t) | relLangURL }}">#{{ $t }}</a>
+        {{- end -}}
+      </span>
+    {{- end -}}
+  </div>
+
+  {{ partial "cover.html" . }}
+
+  <div class="post-content">
+    {{- with .Content -}}
+      <div>
+        {{ . | replaceRE "(<h[1-9] id=\"([^\"]+)\".+)(</h[1-9]+>)" `${1}<a href="#${2}" class="hanchor" ariaLabel="Anchor">#</a> ${3}` | safeHTML }}
+      </div>
+    {{- end -}}
+  </div>
+
+  {{ if eq .Type site.Params.contentTypeName }}
+    {{ partial "posts_pagination.html" . }}
+  {{ end }}
+</article>
 {{ end }}
